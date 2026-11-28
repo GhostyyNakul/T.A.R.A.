@@ -4,9 +4,11 @@ import winsound
 import os
 from piper import PiperVoice
 import wave
+from word2number import w2n
 import sys_control as sc
-from app_finder import launch_app
+from app_finder import launch_app, open_in_web
 import command_parser as cp
+import file_manager as fm
 
 
 voice = PiperVoice.load("en_GB-alba-medium.onnx")
@@ -85,8 +87,11 @@ def Extract_num(text):
     number = re.search(r'\d+', text)
     if number is not None:
         return int(number.group())
-    
-    return None
+
+    try:
+        return w2n.word_to_num(text.lower())
+    except ValueError:
+        return None
 # ==============================
 # MAIN PROGRAM
 # ==============================
@@ -173,8 +178,20 @@ while True:
                 if a==1:
                     speak(f"Opening {app_name}, sir.")
                 else:
-                    speak(f"{app_name} not found on this PC, I have searched for it online.")
-                    
+                    a=fm.find_item(app_name, "both")
+                    if a:                
+                        fm.display_item(a)
+                        speak(f"Found {len(a)} result(s) for {app_name}, sir. Please choose the number of the item you want to open.")
+                        choice = listen()
+                        choice = Extract_num(choice)
+                        if fm.open_item(a, choice):
+                            speak(f"Opening {app_name}, sir. {choice}")
+                        else:
+                            speak("Invalid choice, sir.")
+                    else:
+                        speak(f"{app_name} not found on the PC, sir. Opening it on the web")
+                        open_in_web(app_name)
+                                   
         elif "volume" in command:
             amt = Extract_num(command)
 
@@ -251,7 +268,10 @@ while True:
                 if charging:
                     speak(f"The battery is currently at {battery_percentage} percent and charging, sir.")
                 else:
-                    speak(f"The battery is currently at {battery_percentage} percent and not charging, remaining time is {battery_time:.2f} hours, sir.")
+                    if battery_time is not None:
+                        speak(f"The battery is currently at {battery_percentage} percent and not charging, remaining time is {battery_time:.2f} hours, sir.")
+                    else:
+                        speak(f"The battery is currently at {battery_percentage} percent and not charging, sir.")
             else:
                 speak("Battery information is not available, sir.")
 

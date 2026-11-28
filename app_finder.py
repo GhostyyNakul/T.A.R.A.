@@ -112,9 +112,10 @@ def launch_app(app_name):
 
         print(f"Launch request sent for {app_name}")
         return 1
-
     else:
-        print(f"{app_name} not found on this PC.")
-        webbrowser.open("https://www.google.com/search?q="+ quote_plus(app_name))
-if __name__ == "__main__":
-    launch_app("spotify")
+        return 0
+
+def open_in_web(app_name):
+    search_url = "https://www.google.com/search?q=" + quote_plus(app_name)
+    webbrowser.open(search_url)
+    print(f"Opened web search for {app_name}")
