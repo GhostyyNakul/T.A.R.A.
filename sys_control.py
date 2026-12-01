@@ -126,20 +126,14 @@ def close_wind(app_name):
 
 def switch_wind(app_name):
     window = find_window(app_name)
-
-    if not window:
-        return False
-
-    try:
+    if window is not None:
         if window.isMinimized:
             window.restore()
-
         window.activate()
         return True
-
-    except gw.PyGetWindowException as e:
-        print(f"Window activation failed: {e}")
+    else:
         return False
+
 def min_all_wind():
     pg.hotkey("win", "m")
 
