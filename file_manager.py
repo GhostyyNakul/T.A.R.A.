@@ -132,7 +132,7 @@ def rename_item(old_path, new_name):
                     new_name += old_extension
             new_path = os.path.join(location, new_name)
             os.rename(old_path, new_path)
-            print(f"Renamed '{old_path}' to '{new_path}'.")
+            print(f"Renamed '{old_path}' to '{new_path}'.N")
             return True
         except OSError as e:
             print(e)

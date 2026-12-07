@@ -16,7 +16,7 @@ voice = PiperVoice.load("en_GB-alba-medium.onnx")
 # ==============================
 # CONFIGURATION
 # ==============================
-WAKE_PHRASE = "wake up tara"
+WAKE_PHRASE = ["wake up tara", "i am back", "wake up", "tara wake up", "tara i am back", "i am back tara", "wake up tara i am back", "wake up tara i am back now", "wake up tara i am back now please"]
 COMMAND_WAKE_WORDS = ["tara","hey tara","ok tara"]
 window_actions = {"minimize": sc.min_wind,"maximize": sc.max_wind,
                   "restore": sc.restore_wind,"close": sc.close_wind,
@@ -30,7 +30,6 @@ recognizer.energy_threshold = 300
 recognizer.pause_threshold = 1.0
 recognizer.phrase_threshold = 0.3
 recognizer.non_speaking_duration = 0.5
-
 
 # ==============================
 # TEXT TO SPEECH
@@ -92,6 +91,7 @@ def Extract_num(text):
         return w2n.word_to_num(text.lower())
     except ValueError:
         return None
+    
 # ==============================
 # MAIN PROGRAM
 # ==============================
@@ -100,14 +100,13 @@ print("============================================")
 print("        T.A.R.A. ONLINE 🤖")
 print("============================================\n")
 
-
-# --------------------------------
+# -------------------------------
 # STAGE 1
 # Wait for "Wake up T.A.R.A."
 # --------------------------------
 
 print("\nT.A.R.A. is sleeping...")
-print('Say "Wake up T.A.R.A." to activate.')
+print('Say Wake Phrase to activate.')
 
 with sr.Microphone() as source:
     recognizer.adjust_for_ambient_noise(source)
@@ -115,7 +114,7 @@ with sr.Microphone() as source:
 while True:
     try:
         text = listen(timeout=None)
-        if WAKE_PHRASE in text:
+        if text.lower() in WAKE_PHRASE:
             speak("Welcome back sir.")
             break   
     except sr.UnknownValueError:
