@@ -1,0 +1,72 @@
+.orb-container {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.orb-core {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 35% 30%,
+    #e0faff,
+    #38bdf8 20%,
+    #075985 50%,
+    #06182d 80%
+  );
+
+  box-shadow:
+    0 0 30px #0ea5e9,
+    0 0 70px #0284e966,
+    inset 0 0 25px #7dd3fc;
+
+  animation: breathe 3s ease-in-out infinite;
+}
+
+.orb-ring {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.inner-ring {
+  width: 190px;
+  height: 190px;
+  border: 1px solid #38bdf888;
+  border-top: 3px solid #7dd3fc;
+  animation: rotate 8s linear infinite;
+}
+
+.outer-ring {
+  width: 230px;
+  height: 230px;
+  border: 1px dashed #38bdf866;
+  border-bottom: 2px solid #38bdf8;
+  animation: rotate 12s linear infinite reverse;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(0.95);
+    filter: brightness(0.85);
+  }
+
+  50% {
+    transform: scale(1.05);
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
