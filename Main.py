@@ -5,7 +5,6 @@ import os
 from piper import PiperVoice
 import wave
 from word2number import w2n
-import webview
 import sys_control as sc
 from app_finder import launch_app, open_in_web
 import command_parser as cp
@@ -91,20 +90,6 @@ def Extract_num(text):
         return w2n.word_to_num(text.lower())
     except ValueError:
         return None
-
-
-# ==============================
-# WINDOW
-# ==============================
-
-webview.create_window(
-    "T.A.R.A.",
-    "https://www.google.com",
-    width=1200,
-    height=800
-)
-
-webview.start()
 
 
 # ==============================
